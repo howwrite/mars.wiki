@@ -16,6 +16,7 @@ mars:
     encoding-aes-key: ${WEIXIN_AES_KEY:}
     token: ${WEIXIN_TOKEN:}
 ```
+[所有配置项说明](https://github.com/howwrite/mars/wiki/config)
 # 编写Controller
 ```java
 @RestController
