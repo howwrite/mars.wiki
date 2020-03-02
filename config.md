@@ -13,4 +13,4 @@ mars:
 |mars.path|接收微信消息的controller地址|String|是|
 |mars.weixin.app-id|微信公众号后台配置的appId|String|是|
 |mars.weixin.token|微信公众号后台配置的token|String|是|
-|mars.weixin.encoding-aes-key|微信公众号后台配置的encodingAesKey|String|明文模式非必填，加密模式或者兼容模式必填|
+|mars.weixin.encoding-aes-key|微信公众号后台配置的encodingAesKey|String|是|
