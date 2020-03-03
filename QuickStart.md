@@ -22,8 +22,8 @@ mars:
 @RestController
 public class MarsController {
     @PostMapping("/mars")
-    public MarsWxResponse helloMars(MarsWxRequest request) {
-        return MarsWxResponse.createTextResponse(request,"hello "+request.getContent());
+    public BaseMarsWxResponse helloMars(MarsWxRequest request) {
+        return BaseMarsWxResponse.createTextResponse(request, "hello " + request.getContent());
     }
 }
 ```
