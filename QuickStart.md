@@ -3,7 +3,7 @@
 <dependency>
     <groupId>com.github.howwrite</groupId>
     <artifactId>mars</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.RELEASE</version>
 </dependency>
 ```
 # 配置
@@ -22,8 +22,8 @@ mars:
 @RestController
 public class MarsController {
     @PostMapping("/mars")
-    public WxResponse helloMars(WxRequest request) {
-        return WxResponse.createTextResponse(request, "hello " + request.getContent());
+    public MarsWxResponse helloMars(MarsWxRequest request) {
+        return MarsWxResponse.createTextResponse(request,"hello "+request.getContent());
     }
 }
 ```
