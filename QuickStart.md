@@ -3,7 +3,7 @@
 <dependency>
     <groupId>com.github.howwrite</groupId>
     <artifactId>mars</artifactId>
-    <version>1.0.RELEASE</version>
+    <version>1.1.RELEASE</version>
 </dependency>
 ```
 # 配置
@@ -19,11 +19,14 @@ mars:
 [所有配置项说明](https://github.com/howwrite/mars/wiki/config)
 # 编写Controller
 ```java
-@RestController
+@Controller
 public class MarsController {
     @PostMapping("/mars")
-    public BaseMarsWxResponse helloMars(MarsWxRequest request) {
-        return BaseMarsWxResponse.createTextResponse(request, "hello " + request.getContent());
+    public BaseMarsResponse helloMars(BaseMarsRequest request) {
+        if (request instanceof MarsTextRequest) {
+            return BaseMarsResponse.createTextResponse(request, "hello " + ((MarsTextRequest) request).getContent());
+        }
+        return BaseMarsResponse.createTextResponse(request, "hello world");
     }
 }
 ```
