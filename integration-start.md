@@ -1,6 +1,6 @@
-+ mars提供了更加方便的API，帮助开发者快速实现微信公众号回复功能
++ mars提供了更加方便的API，帮助开发者快速实现微信公众号回复功能，我愿称它为高级功能。
 
-## start
+## 高级功能
 1. pom.xml中引入依赖
 ```java
 <dependency>
@@ -40,3 +40,5 @@ public class OneHandler implements MarsMessageHandler {
 ```
 启动springboot的启动类。
 至此，一个接收文字消息时回复『i am one』，接收语音消息回复『你好』的公众号已完成
+
+[高级功能详细文档](https://github.com/howwrite/mars/wiki/interation-detail)
