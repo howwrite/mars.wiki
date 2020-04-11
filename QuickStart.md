@@ -3,7 +3,7 @@
 <dependency>
     <groupId>com.github.howwrite</groupId>
     <artifactId>mars</artifactId>
-    <version>1.1.RELEASE</version>
+    <version>1.3.RELEASE</version>
 </dependency>
 ```
 # 配置
@@ -23,11 +23,10 @@ mars:
 public class MarsController {
     @PostMapping("/mars")
     public BaseMarsResponse helloMars(BaseMarsRequest request) {
-        if (request instanceof MarsTextRequest) {
-            return BaseMarsResponse.createTextResponse(request, "hello " + ((MarsTextRequest) request).getContent());
-        }
-        return BaseMarsResponse.createTextResponse(request, "hello world");
+        return MarsResponseFactory.createTextResponse(request, "hello world");
     }
 }
 ```
 至此一个能回复 'hello+『用户发送的消息』' 的公众号已经实现
+
+参考 mars-demo 模块
