@@ -23,10 +23,13 @@ mars:
 public class MarsController {
     @PostMapping("/mars")
     public BaseMarsResponse helloMars(BaseMarsRequest request) {
+        if (request instanceof MarsTextRequest) {
+            return MarsResponseFactory.createTextResponse(request, "hello " + ((MarsTextRequest) request).getContent());
+        }
         return MarsResponseFactory.createTextResponse(request, "hello world");
     }
 }
 ```
-至此一个能回复 'hello+『用户发送的消息』' 的公众号已经实现
+至此一个收到文本消息能回复 'hello+『用户发送的消息』' ，收到别的消息回复'hello world'的公众号已经实现
 
 参考 mars-demo 模块
